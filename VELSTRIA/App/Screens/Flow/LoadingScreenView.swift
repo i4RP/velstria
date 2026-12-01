@@ -89,7 +89,7 @@ struct LoadingScreenView: View {
         return FlowText.mode(launch.config.mode)
     }
 
-    static func mapName(_ mode: MatchMode, stage: MatchStage = .seaside) -> String {
+    static func mapName(_ mode: MatchMode, stage: MatchStage = .canyon) -> String {
         mode == .brawl ? L("乱闘の回廊", "Brawl Corridor") : stage.displayName
     }
 

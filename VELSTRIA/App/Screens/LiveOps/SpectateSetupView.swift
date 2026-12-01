@@ -88,7 +88,7 @@ enum SpectateSetup {
         map == .brawl ? L("乱闘", "Brawl") : L("標準", "Standard")
     }
 
-    static func mapDetail(_ map: SpectateMap, stage: MatchStage = .seaside) -> String {
+    static func mapDetail(_ map: SpectateMap, stage: MatchStage = .canyon) -> String {
         map == .brawl ? L("乱闘の回廊（単レーン・加速）", "Brawl Corridor (1 lane, fast)")
                       : stage.displayName + L("（3 レーン）", " (3 lanes)")
     }

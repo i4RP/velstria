@@ -33,7 +33,7 @@ enum CustomSetup {
         }
     }
 
-    static func mapName(_ kind: MapKind, stage: MatchStage = .seaside) -> String {
+    static func mapName(_ kind: MapKind, stage: MatchStage = .canyon) -> String {
         switch kind {
         case .standard: return stage.displayName + L("（3 レーン）", " (3 lanes)")
         case .brawl: return L("乱闘（単レーン）", "Brawl (single lane)")

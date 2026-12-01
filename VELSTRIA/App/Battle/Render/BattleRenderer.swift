@@ -130,7 +130,9 @@ final class BattleRenderer {
             .disableMotionBlur, .disableDepthOfField, .disableCameraGrain, .disablePersonOcclusion,
             .disableFaceMesh, .disableGroundingShadows, .disableAREnvironmentLighting,
         ]
-        arView.environment.background = .color(controller.ctx.map.stageID == "seaside" ? CoreFinaleSky.seasideBackgroundColor : CoreFinaleSky.backgroundColor)
+        // Canyon はマップの外を濃紺に沈める（10/26 の見た目。明るい空色だと縁から薄紫が漏れて視線が散る）
+        arView.environment.background = .color(controller.ctx.map.stageID == "seaside" ? CoreFinaleSky.seasideBackgroundColor
+                                               : UIColor(red: 0.03, green: 0.05, blue: 0.10, alpha: 1))
         arView.isUserInteractionEnabled = false
         arView.isMultipleTouchEnabled = false
 
@@ -171,12 +173,13 @@ final class BattleRenderer {
     private func setupLights() {
         // 太陽: 左上奥から（影は右手前へ落ちる）
         let seaside = controller.ctx.map.stageID == "seaside"
-        sun.light.intensity = 3900
-        sun.light.color = seaside ? UIColor(red: 1.0, green: 0.97, blue: 0.87, alpha: 1) : UIColor(red: 1.0, green: 0.87, blue: 0.74, alpha: 1)
+        // Canyon は 10/26 の俯瞰向けの光（一人称向けに強めた暖色の光は霞んで見えた）
+        sun.light.intensity = seaside ? 3900 : 3400
+        sun.light.color = seaside ? UIColor(red: 1.0, green: 0.97, blue: 0.87, alpha: 1) : UIColor(red: 1.0, green: 0.96, blue: 0.88, alpha: 1)
         sun.look(at: .zero, from: [-0.55, 1.0, -0.45], relativeTo: nil)
         anchor.addChild(sun)
         // 補助光（青みの空色、影なし）
-        fill.light.intensity = 1250
+        fill.light.intensity = seaside ? 1250 : 900
         fill.light.color = UIColor(red: 0.62, green: 0.74, blue: 1.0, alpha: 1)
         fill.look(at: .zero, from: [0.6, 0.8, 0.7], relativeTo: nil)
         anchor.addChild(fill)

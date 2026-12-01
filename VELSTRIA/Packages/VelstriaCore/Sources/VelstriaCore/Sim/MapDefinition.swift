@@ -573,8 +573,8 @@ extension MapDefinition {
     /// Only positions and terrain extents change; obstacle footprints and gameplay stats do not.
     public static let relayout: MapDefinition = makeCompactRelayout()
 
-    /// New matches default to Seaside. Brawl and Magic Chess keep their dedicated maps.
-    public static func map(for mode: MatchMode, stage: MatchStage = .seaside) -> MapDefinition {
+    /// New matches default to Canyon. Brawl and Magic Chess keep their dedicated maps.
+    public static func map(for mode: MatchMode, stage: MatchStage = .canyon) -> MapDefinition {
         if mode == .brawl { return .brawl }
         return stage == .seaside ? .seaside : .canyon
     }

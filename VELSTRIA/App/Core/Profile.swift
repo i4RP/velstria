@@ -68,8 +68,9 @@ struct GameSettings: Codable, Equatable {
     var voiceVolume: Double = 0.8
     var hapticsEnabled = true
     var graphicsQuality: GraphicsQuality = .medium
-    /// Applies to the next offline three-lane match. New and existing profiles start at Seaside.
-    var battleStage: MatchStage = .seaside
+    /// Applies to the next offline three-lane match. New and existing profiles start at Canyon
+    /// (12/01: Canyon の俯瞰の見え方の方が良いため既定を戻した。保存キーを改め、旧版の Seaside の保存も Canyon から始める).
+    var battleStage: MatchStage = .canyon
     var frameRate: FrameRateOption = .fps60
     var showDamageNumbers = true
     var joystickMode: JoystickMode = .floating
@@ -109,7 +110,8 @@ struct GameSettings: Codable, Equatable {
 
     private enum CodingKeys: String, CodingKey {
         case language, bgmVolume, bgmTrack, sfxVolume, voiceVolume, hapticsEnabled
-        case graphicsQuality, battleStage, frameRate, showDamageNumbers, joystickMode, skillCastMode
+        case battleStage = "battleStageV2"
+        case graphicsQuality, frameRate, showDamageNumbers, joystickMode, skillCastMode
         case attackPriority, topAttackPriority, bottomAttackPriority, heroLock, activeMonsterDetection
         case cameraZoom, firstPersonView, leftHandedLayout, colorblindMode, hudOpacity, subtitlesEnabled
         case notificationsEnabled, autoLevelSkills, showRecommendedItems

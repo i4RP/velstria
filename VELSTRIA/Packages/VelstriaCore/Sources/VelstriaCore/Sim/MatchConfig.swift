@@ -177,7 +177,7 @@ public struct MatchConfig: Codable, Hashable, Sendable {
     public var maxDuration: Double
 
     public init(mode: MatchMode, seed: UInt64, players: [PlayerSlot], practice: PracticeOptions? = nil,
-                maxDuration: Double = 40 * 60, stage: MatchStage = .seaside) {
+                maxDuration: Double = 40 * 60, stage: MatchStage = .canyon) {
         self.simVersion = MatchConfig.currentSimVersion
         self.mode = mode
         self.stage = stage

@@ -2,12 +2,12 @@ import XCTest
 @testable import VelstriaCore
 
 final class SeasideStageTests: XCTestCase {
-    func testSeasideDefaultAndCanyonSelectionPreserveGameplayLayout() {
+    func testCanyonDefaultAndSeasideSelectionPreserveGameplayLayout() {
         let config = MatchFactory.botMatch(seed: 7)
-        XCTAssertEqual(config.stage, .seaside)
-        XCTAssertEqual(MapDefinition.map(for: config).stageID, "seaside")
-        XCTAssertEqual(MapDefinition.map(for: .practice).stageID, "seaside")
-        XCTAssertEqual(MapDefinition.map(for: .standard, stage: .canyon), .canyon)
+        XCTAssertEqual(config.stage, .canyon)
+        XCTAssertEqual(MapDefinition.map(for: config).stageID, "canyon")
+        XCTAssertEqual(MapDefinition.map(for: .practice).stageID, "canyon")
+        XCTAssertEqual(MapDefinition.map(for: .standard, stage: .seaside), .seaside)
         for stage in MatchStage.allCases {
             XCTAssertEqual(MapDefinition.map(for: .brawl, stage: stage), .brawl)
         }

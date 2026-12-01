@@ -19,15 +19,18 @@ final class SettingsScreensTests: XCTestCase {
         super.tearDown()
     }
 
-    func testSeasideDefaultMigratesExistingSettingsAndKeepsExplicitChoice() throws {
-        XCTAssertEqual(GameSettings().battleStage, .seaside)
+    func testCanyonDefaultMigratesExistingSettingsAndKeepsExplicitChoice() throws {
+        XCTAssertEqual(GameSettings().battleStage, .canyon)
         let legacy = try JSONDecoder().decode(GameSettings.self, from: Data("{}".utf8))
-        XCTAssertEqual(legacy.battleStage, .seaside)
+        XCTAssertEqual(legacy.battleStage, .canyon)
+        // 旧版（Seaside 既定の頃）の保存は新しいキーで読み直すので Canyon から始まる
+        let seasideEra = try JSONDecoder().decode(GameSettings.self, from: Data(#"{"battleStage":"seaside"}"#.utf8))
+        XCTAssertEqual(seasideEra.battleStage, .canyon)
         var settings = GameSettings()
-        settings.battleStage = .canyon
+        settings.battleStage = .seaside
         let decoded = try JSONDecoder().decode(GameSettings.self, from: JSONEncoder().encode(settings))
-        XCTAssertEqual(decoded.battleStage, .canyon)
-        XCTAssertEqual(SettingsDefaults.reset(settings).battleStage, .seaside)
+        XCTAssertEqual(decoded.battleStage, .seaside)
+        XCTAssertEqual(SettingsDefaults.reset(settings).battleStage, .canyon)
     }
 
     func testReplayMetadataStoresTheSelectedStage() throws {
@@ -45,17 +48,17 @@ final class SettingsScreensTests: XCTestCase {
     func testOfflineSelectionDoesNotReplaceRecordedOrOnlineStage() {
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("StageTests-\(UUID().uuidString)")
         let app = AppModel(persistence: PersistenceService(directory: dir))
-        app.profile.settings.battleStage = .canyon
+        app.profile.settings.battleStage = .seaside
         let config = MatchConfig(mode: .practice, seed: 1, players: [])
         app.startBattle(BattleLaunch(config: config))
-        XCTAssertEqual(app.activeBattle?.config.stage, .canyon)
+        XCTAssertEqual(app.activeBattle?.config.stage, .seaside)
         let replay = ReplayData(config: config, frames: [], finalTick: 30, summary: nil)
         app.startBattle(BattleLaunch(config: config, replay: replay))
-        XCTAssertEqual(app.activeBattle?.config.stage, .seaside)
+        XCTAssertEqual(app.activeBattle?.config.stage, .canyon)
         app.startBattle(BattleLaunch(config: config, onlineSpectator: true))
-        XCTAssertEqual(app.activeBattle?.config.stage, .seaside)
+        XCTAssertEqual(app.activeBattle?.config.stage, .canyon)
         app.startBattle(BattleLaunch(config: config, onlineSeat: 0))
-        XCTAssertEqual(app.activeBattle?.config.stage, .seaside)
+        XCTAssertEqual(app.activeBattle?.config.stage, .canyon)
     }
 
     func testResetKeepsLanguageAndNotificationChoice() {
